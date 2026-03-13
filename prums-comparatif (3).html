@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prums — Comparatif des modes d'emploi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --green: #8B5CF6;
+  --green-dark: #7C3AED;
+  --green-dim: rgba(139,92,246,0.13);
+  --green-border: rgba(139,92,246,0.35);
+  --bg: #0C0D0F;
+  --bg2: #141518;
+  --bg3: #1C1E22;
+  --bg4: #232629;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #F0F0EE;
+  --text2: #9A9A96;
+  --text3: #5A5A56;
+  --red: #E05252;
+  --blue: #5B9BF0;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+.page { max-width: 900px; margin: 0 auto; padding: 0 1.25rem 4rem; position: relative; z-index: 1; }
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  padding: 3.5rem 1rem 3rem;
+  position: relative;
+}
+.header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 2px;
+  background: var(--green);
+  border-radius: 2px;
+}
+.logo-wrap {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.logo-icon {
+  width: 44px; height: 44px;
+  background: var(--green);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 18px;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 22px;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+.header h1 span { color: var(--green); }
+.header p { font-size: 15px; color: var(--text2); max-width: 500px; margin: 0 auto; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex; gap: 6px;
+  margin: 2.5rem 0 1.75rem;
+  background: var(--bg2);
+  padding: 6px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.tab {
+  flex: 1; padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  border: none; border-radius: 10px;
+  cursor: pointer;
+  background: transparent; color: var(--text2);
+  transition: all 0.2s; text-align: center;
+}
+.tab.active { background: var(--green); color: #fff; font-weight: 600; }
+.tab:hover:not(.active) { background: var(--bg3); color: var(--text); }
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.visible { display: block; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); }
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--text); margin-bottom: 4px;
+}
+.section-sub { font-size: 13px; color: var(--text2); margin-bottom: 1.75rem; }
+
+/* ── INPUTS ── */
+.input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+.field label { display: block; font-size: 11px; color: var(--text2); margin-bottom: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+.field input, .field select {
+  width: 100%; height: 42px; padding: 0 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  font-size: 14px; font-family: 'DM Sans', sans-serif;
+  background: var(--bg3); color: var(--text);
+  outline: none; transition: border-color 0.2s;
+  appearance: none;
+}
+.field input:focus, .field select:focus { border-color: var(--green); }
+.field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A9A96' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+/* ── ADMIN BLOCK ── */
+.admin-block {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.admin-block-title { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 14px; }
+.admin-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; gap: 10px; }
+.admin-row:last-child { border-bottom: none; }
+.admin-row .aname { color: var(--text2); flex: 1; }
+.admin-row .ainput { width: 82px; height: 32px; padding: 0 10px; font-size: 12px; font-family: 'DM Sans', sans-serif; border: 1px solid var(--border2); border-radius: 6px; background: var(--bg4); color: var(--text); text-align: right; outline: none; }
+.admin-row .ainput:focus { border-color: var(--green); }
+.admin-row .aunit { font-size: 11px; color: var(--text3); white-space: nowrap; min-width: 50px; }
+
+/* ── METRICS ── */
+.metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.metric { background: var(--bg3); border-radius: var(--radius-sm); padding: 14px 16px; border: 1px solid var(--border); }
+.metric .mlabel { font-size: 10px; color: var(--text3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 600; }
+.metric .mvalue { font-size: 17px; font-weight: 600; color: var(--text); font-family: 'Syne', sans-serif; }
+.metric .mvalue.green { color: var(--green); }
+.metric .mvalue.red { color: var(--red); }
+.metric .mvalue.blue { color: var(--blue); }
+
+/* ── TABLE ── */
+.detail-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 1rem; }
+.detail-table th { text-align: left; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.detail-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text2); }
+.detail-table tr:hover td { background: var(--bg3); }
+.detail-table tr.subtotal td { font-weight: 600; color: var(--text); background: var(--bg3); }
+.detail-table tr.total td { font-weight: 700; color: var(--green); background: var(--green-dim); border-bottom: none; border-top: 1px solid var(--green-border); }
+.detail-table tr.section-header td { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); background: var(--bg4); padding: 6px 12px; border-bottom: 1px solid var(--border); }
+.detail-table .right { text-align: right; }
+
+/* ── AGENCIES ── */
+.agency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.agency-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; transition: border-color 0.2s, transform 0.15s; }
+.agency-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+.agency-card .agency-name { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.agency-card .coeff-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.agency-card .coeff-val { font-size: 26px; font-weight: 700; font-family: 'Syne', sans-serif; color: var(--text); }
+.agency-card .cost-line { font-size: 11px; color: var(--text2); margin-top: 8px; }
+.agency-card .cost-val { font-weight: 600; color: var(--text); }
+
+/* ── PRUMS HERO BLOCK ── */
+.prums-block {
+  background: var(--green-dim);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative; overflow: hidden;
+}
+.prums-block::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 140px; height: 140px;
+  background: var(--green);
+  opacity: 0.06; border-radius: 50%;
+}
+.prums-block .plabel {
+  font-size: 11px; color: var(--green); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.prums-block .pval {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 6vw, 40px); font-weight: 800;
+  color: var(--green); line-height: 1;
+  margin-bottom: 8px;
+}
+.prums-block .psub { font-size: 13px; color: var(--text2); }
+.ht-badge {
+  display: inline-block; background: var(--green); color: #fff;
+  font-size: 9px; font-weight: 800; padding: 2px 8px;
+  border-radius: 20px; letter-spacing: 0.06em;
+}
+
+/* ── CHART ── */
+.chart-wrap { position: relative; width: 100%; height: 260px; margin-bottom: 1rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; font-size: 12px; color: var(--text2); }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend .dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── SEPARATOR & NOTE ── */
+.separator { border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }
+.note { font-size: 11px; color: var(--text3); margin-top: 12px; line-height: 1.7; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; margin-top: 3rem;
+  font-size: 12px; color: var(--text3);
+  padding-bottom: 2rem;
+}
+.footer strong { color: var(--green); }
+.footer a { color: var(--text3); text-decoration: none; }
+.footer a:hover { color: var(--green); }
+
+/* ── ANIMATE IN ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.section.visible .card { animation: fadeUp 0.3s ease both; }
+.section.visible .card:nth-child(2) { animation-delay: 0.06s; }
+.section.visible .card:nth-child(3) { animation-delay: 0.12s; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="logo-wrap">
+      <div class="logo-icon">P</div>
+      <div class="logo-name">PRUMS</div>
+    </div>
+    <h1>Comparez le vrai coût<br><span>de vos recrutements</span></h1>
+    <p>CDD direct · Agences d'intérim · Solution Prums — simulez et comparez en temps réel</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('cdd', this)">① CDD direct</div>
+    <div class="tab" onclick="showTab('interim', this)">② Intérim</div>
+    <div class="tab" onclick="showTab('prums', this)">③ Prums</div>
+  </div>
+
+  <!-- CDD -->
+  <div id="tab-cdd" class="section visible">
+    <div class="card">
+      <div class="section-title">Coût réel d'un CDD</div>
+      <div class="section-sub">Charges URSSAF 2025 + frais administratifs (contrat, paie, comptabilité)</div>
+      <div class="input-grid">
+        <div class="field"><label>Taux horaire brut (€)</label><input type="number" id="cdd-taux" value="15" min="11.88" step="0.5" oninput="calcCDD()"></div>
+        <div class="field"><label>Heures / mois</label><input type="number" id="cdd-heures" value="151.67" min="1" step="1" oninput="calcCDD()"></div>
+        <div class="field"><label>Effectif</label><select id="cdd-effectif" onchange="calcCDD()"><option value="small">Moins de 50 salariés</option><option value="big">50 salariés et plus</option></select></div>
+      </div>
+      <div class="admin-block">
+        <div class="admin-block-title">Frais administratifs — personnalisables</div>
+        <div class="admin-row"><span class="aname">Rédaction &amp; gestion contrat de travail</span><input class="ainput" id="frais-contrat" type="number" value="80" step="5" oninput="calcCDD()"><span class="aunit">€ / acte</span></div>
+        <div class="admin-row"><span class="aname">Établissement fiche de paie</span><input class="ainput" id="frais-paie" type="number" value="25" step="5" oninput="calcCDD()"><span class="aunit">€ / mois</span></div>
+        <div class="admin-row"><span class="aname">Suivi comptable mensuel (quote-part)</span><input class="ainput" id="frais-compta" type="number" value="40" step="5" oninput="calcCDD()"><span class="aunit">€ / mois</span></div>
+        <div class="admin-row"><span class="aname">DSN &amp; déclarations sociales (quote-part)</span><input class="ainput" id="frais-dsn" type="number" value="15" step="5" oninput="calcCDD()"><span class="aunit">€ / mois</span></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><div class="mlabel">Salaire brut</div><div class="mvalue" id="m-brut">—</div></div>
+        <div class="metric"><div class="mlabel">Charges patronales</div><div class="mvalue red" id="m-charges">—</div></div>
+        <div class="metric"><div class="mlabel">IFC + CPF-CDD</div><div class="mvalue red" id="m-ifc">—</div></div>
+        <div class="metric"><div class="mlabel">Frais admin.</div><div class="mvalue red" id="m-admin">—</div></div>
+        <div class="metric"><div class="mlabel">Coût total réel</div><div class="mvalue green" id="m-total">—</div></div>
+        <div class="metric"><div class="mlabel">Coût horaire</div><div class="mvalue blue" id="m-ch">—</div></div>
+      </div>
+      <table class="detail-table">
+        <thead><tr><th>Poste</th><th>Taux / montant</th><th class="right">Mensuel</th></tr></thead>
+        <tbody id="cdd-rows"></tbody>
+      </table>
+      <p class="note">Source : URSSAF 2025. Taux AT/MP moyen 0,46 %. Frais administratifs : moyennes marché PME. Modifiables selon votre situation.</p>
+    </div>
+  </div>
+
+  <!-- INTÉRIM -->
+  <div id="tab-interim" class="section">
+    <div class="card">
+      <div class="section-title">Comparatif agences d'intérim</div>
+      <div class="section-sub">Coefficient de facturation appliqué au taux horaire brut de l'intérimaire</div>
+      <div class="input-grid">
+        <div class="field"><label>Taux horaire brut (€)</label><input type="number" id="int-taux" value="15" min="11.88" step="0.5" oninput="calcInterim()"></div>
+        <div class="field"><label>Heures / mois</label><input type="number" id="int-heures" value="151.67" step="1" oninput="calcInterim()"></div>
+      </div>
+      <div class="agency-grid" id="agency-grid"></div>
+      <div class="legend" id="interim-legend"></div>
+      <div class="chart-wrap"><canvas id="chartInterim"></canvas></div>
+      <p class="note">Coefficients moyens de marché 2025. Ils varient selon volume, spécialité et négociation.</p>
+    </div>
+  </div>
+
+  <!-- PRUMS -->
+  <div id="tab-prums" class="section">
+    <div class="card">
+      <div class="section-title">Solution Prums</div>
+      <div class="section-sub">25 % TTC sur la rémunération — affiché en HT pour votre coût réel</div>
+      <div class="input-grid">
+        <div class="field"><label>Taux horaire brut (€)</label><input type="number" id="p-taux" value="15" min="11.88" step="0.5" oninput="calcPrums()"></div>
+        <div class="field"><label>Heures / mois</label><input type="number" id="p-heures" value="151.67" step="1" oninput="calcPrums()"></div>
+        <div class="field"><label>Taux TVA</label><select id="p-tva" onchange="calcPrums()"><option value="20">TVA 20 %</option><option value="10">TVA 10 %</option><option value="0">Exonéré (0 %)</option></select></div>
+      </div>
+      <div class="prums-block">
+        <div class="plabel">Coût total mensuel Prums <span class="ht-badge">HT</span></div>
+        <div class="pval" id="p-total-ht">—</div>
+        <div class="psub" id="p-detail">—</div>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><div class="mlabel">Rémunération</div><div class="mvalue" id="p-remun">—</div></div>
+        <div class="metric"><div class="mlabel">Frais TTC</div><div class="mvalue red" id="p-frais-ttc">—</div></div>
+        <div class="metric"><div class="mlabel">Frais HT</div><div class="mvalue red" id="p-frais-ht">—</div></div>
+        <div class="metric"><div class="mlabel">TVA récupérable</div><div class="mvalue" id="p-tva-mt">—</div></div>
+        <div class="metric"><div class="mlabel">Coût horaire HT</div><div class="mvalue blue" id="p-ch">—</div></div>
+        <div class="metric"><div class="mlabel">Gain vs CDD</div><div class="mvalue green" id="p-gain-cdd">—</div></div>
+        <div class="metric"><div class="mlabel">Gain vs intérim</div><div class="mvalue green" id="p-gain">—</div></div>
+      </div>
+      <table class="detail-table">
+        <thead><tr><th>Poste</th><th>Base</th><th class="right">Montant</th></tr></thead>
+        <tbody id="prums-rows"></tbody>
+      </table>
+      <div class="separator"></div>
+      <div class="section-title" style="margin-bottom:1rem;">Synthèse comparative — coûts HT</div>
+      <div class="legend" id="prums-legend"></div>
+      <div class="chart-wrap" style="height:300px;"><canvas id="chartPrums"></canvas></div>
+      <p class="note">Tous les montants sont en HT. La TVA sur les frais Prums est récupérable si vous êtes assujetti. CDD = URSSAF 2025 + frais admin. Intérim = coefficient moyen pondéré. Prums = rémunération + 25 % TTC converti en HT.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Plaquette interactive <strong>Prums</strong> · Données URSSAF 2025 ·
+    <a href="https://www.prums.fr" target="_blank">www.prums.fr</a>
+  </div>
+</div>
+
+<script>
+const agencies = [
+  { name: 'Adecco', coeff: 1.92 },
+  { name: 'Manpower', coeff: 1.90 },
+  { name: 'Randstad', coeff: 1.95 },
+  { name: 'Synergie', coeff: 1.85 },
+  { name: 'Crit', coeff: 1.80 },
+  { name: 'Proman', coeff: 1.78 },
+];
+const agColors = ['#5B9BF0','#A78BFA','#F59E0B','#EC4899','#EF4444','#6B7280'];
+let chartInterim = null, chartPrums = null;
+
+function showTab(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('visible');
+  el.classList.add('active');
+  if (id === 'interim') setTimeout(() => calcInterim(), 50);
+  if (id === 'prums') setTimeout(() => calcPrums(), 50);
+}
+
+function fmt(n) { return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+function fmtPct(n) { return (n * 100).toFixed(2) + ' %'; }
+function fmtFixed(n) { return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+function getAdminFrais() {
+  return {
+    contrat: parseFloat(document.getElementById('frais-contrat').value) || 80,
+    paie: parseFloat(document.getElementById('frais-paie').value) || 25,
+    compta: parseFloat(document.getElementById('frais-compta').value) || 40,
+    dsn: parseFloat(document.getElementById('frais-dsn').value) || 15,
+  };
+}
+
+function getCDDTotal(taux, h) {
+  const brut = taux * h;
+  const cr = 0.07+0.0202+0.0855+0.0345+0.0046+0.003+0.001+0.0601+0.04+0.0025+0.0086;
+  const admin = getAdminFrais();
+  return brut * (1 + cr + 0.10 + 0.01) + admin.contrat + admin.paie + admin.compta + admin.dsn;
+}
+
+function calcCDD() {
+  const taux = parseFloat(document.getElementById('cdd-taux').value) || 15;
+  const h = parseFloat(document.getElementById('cdd-heures').value) || 151.67;
+  const big = document.getElementById('cdd-effectif').value === 'big';
+  const brut = taux * h;
+  const cotisations = [
+    { name: 'Assurance maladie', rate: 0.07 },
+    { name: 'Vieillesse déplafonnée', rate: 0.0202 },
+    { name: 'Vieillesse plafonnée', rate: 0.0855 },
+    { name: 'Allocations familiales', rate: 0.0345 },
+    { name: 'AT/MP (taux moyen)', rate: 0.0046 },
+    { name: 'Solidarité autonomie', rate: 0.003 },
+    { name: 'FNAL', rate: big ? 0.005 : 0.001 },
+    { name: 'Retraite complémentaire T1', rate: 0.0601 },
+    { name: 'Assurance chômage', rate: 0.04 },
+    { name: 'AGS', rate: 0.0025 },
+    { name: 'CEG (tranche 1)', rate: 0.0086 },
+  ];
+  const tbody = document.getElementById('cdd-rows');
+  tbody.innerHTML = '';
+  tbody.innerHTML += `<tr class="section-header"><td colspan="3">Salaire</td></tr>`;
+  tbody.innerHTML += `<tr><td>Salaire brut mensuel</td><td>${taux.toFixed(2)} € × ${fmtFixed(h)} h</td><td class="right">${fmt(brut)}</td></tr>`;
+  tbody.innerHTML += `<tr class="section-header"><td colspan="3">Charges patronales URSSAF</td></tr>`;
+  let totalCharges = 0;
+  cotisations.forEach(c => {
+    const mt = brut * c.rate; totalCharges += mt;
+    tbody.innerHTML += `<tr><td>${c.name}</td><td>${fmtPct(c.rate)}</td><td class="right">${fmt(mt)}</td></tr>`;
+  });
+  tbody.innerHTML += `<tr class="subtotal"><td>Sous-total charges patronales</td><td></td><td class="right">${fmt(totalCharges)}</td></tr>`;
+  tbody.innerHTML += `<tr class="section-header"><td colspan="3">Spécificités CDD</td></tr>`;
+  const ifc = brut * 0.10, cpf = brut * 0.01;
+  tbody.innerHTML += `<tr><td>Indemnité de fin de contrat (IFC)</td><td>10,00 %</td><td class="right">${fmt(ifc)}</td></tr>`;
+  tbody.innerHTML += `<tr><td>Contribution CPF-CDD</td><td>1,00 %</td><td class="right">${fmt(cpf)}</td></tr>`;
+  const admin = getAdminFrais();
+  const adminTotal = admin.contrat + admin.paie + admin.compta + admin.dsn;
+  tbody.innerHTML += `<tr class="section-header"><td colspan="3">Frais administratifs</td></tr>`;
+  tbody.innerHTML += `<tr><td>Rédaction &amp; gestion du contrat de travail</td><td>forfait / acte</td><td class="right">${fmt(admin.contrat)}</td></tr>`;
+  tbody.innerHTML += `<tr><td>Établissement fiche de paie</td><td>forfait / mois</td><td class="right">${fmt(admin.paie)}</td></tr>`;
+  tbody.innerHTML += `<tr><td>Suivi comptable mensuel</td><td>quote-part</td><td class="right">${fmt(admin.compta)}</td></tr>`;
+  tbody.innerHTML += `<tr><td>DSN &amp; déclarations sociales</td><td>quote-part</td><td class="right">${fmt(admin.dsn)}</td></tr>`;
+  const total = brut + totalCharges + ifc + cpf + adminTotal;
+  tbody.innerHTML += `<tr class="total"><td>Coût total réel employeur</td><td></td><td class="right">${fmt(total)}</td></tr>`;
+  document.getElementById('m-brut').textContent = fmt(brut);
+  document.getElementById('m-charges').textContent = fmt(totalCharges);
+  document.getElementById('m-ifc').textContent = fmt(ifc + cpf);
+  document.getElementById('m-admin').textContent = fmt(adminTotal);
+  document.getElementById('m-total').textContent = fmt(total);
+  document.getElementById('m-ch').textContent = fmt(total / h) + '/h';
+}
+
+function calcInterim() {
+  const taux = parseFloat(document.getElementById('int-taux').value) || 15;
+  const h = parseFloat(document.getElementById('int-heures').value) || 151.67;
+  const grid = document.getElementById('agency-grid');
+  grid.innerHTML = '';
+  const labels = [], data = [];
+  agencies.forEach((ag, i) => {
+    const cost = taux * h * ag.coeff;
+    labels.push(ag.name); data.push(parseFloat(cost.toFixed(2)));
+    grid.innerHTML += `<div class="agency-card"><div class="agency-name">${ag.name}</div><div class="coeff-label">Coefficient</div><div class="coeff-val">${ag.coeff.toFixed(2)}</div><div class="cost-line">Mensuel : <span class="cost-val">${fmt(cost)}</span></div><div class="cost-line">Horaire : <span class="cost-val">${fmt(taux * ag.coeff)}</span></div></div>`;
+  });
+  document.getElementById('interim-legend').innerHTML = agencies.map((a, i) => `<span><span class="dot" style="background:${agColors[i]}"></span>${a.name} ×${a.coeff}</span>`).join('');
+  if (chartInterim) chartInterim.destroy();
+  chartInterim = new Chart(document.getElementById('chartInterim').getContext('2d'), {
+    type: 'bar',
+    data: { labels, datasets: [{ data, backgroundColor: agColors, borderRadius: 6 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { ticks: { callback: v => v.toLocaleString('fr-FR') + ' €', font: { size: 11 }, color: '#5A5A56' }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.07)' } },
+        x: { ticks: { font: { size: 12 }, color: '#9A9A96' }, grid: { display: false }, border: { color: 'rgba(255,255,255,0.07)' } }
+      }
+    }
+  });
+}
+
+function calcPrums() {
+  const taux = parseFloat(document.getElementById('p-taux').value) || 15;
+  const h = parseFloat(document.getElementById('p-heures').value) || 151.67;
+  const tvaRate = parseFloat(document.getElementById('p-tva').value) / 100;
+  const remun = taux * h;
+  const fraisTTC = remun * 0.25;
+  const fraisHT = fraisTTC / (1 + tvaRate);
+  const tvaAmount = fraisTTC - fraisHT;
+  const totalHT = remun + fraisHT;
+  const chHT = totalHT / h;
+  const avgCoeff = agencies.reduce((s, a) => s + a.coeff, 0) / agencies.length;
+  const interimTotal = taux * h * avgCoeff;
+  const gainInterim = interimTotal - totalHT;
+  const gainPctInterim = ((gainInterim / interimTotal) * 100).toFixed(1);
+  const cddTotal = getCDDTotal(parseFloat(document.getElementById('cdd-taux').value) || taux, parseFloat(document.getElementById('cdd-heures').value) || h);
+  const gainCDD = cddTotal - totalHT;
+  const gainPctCDD = ((gainCDD / cddTotal) * 100).toFixed(1);
+
+  document.getElementById('p-remun').textContent = fmt(remun);
+  document.getElementById('p-frais-ttc').textContent = fmt(fraisTTC);
+  document.getElementById('p-frais-ht').textContent = fmt(fraisHT);
+  document.getElementById('p-tva-mt').textContent = fmt(tvaAmount);
+  document.getElementById('p-total-ht').textContent = fmt(totalHT);
+  document.getElementById('p-ch').textContent = fmt(chHT) + '/h';
+  document.getElementById('p-gain').textContent = (gainInterim >= 0 ? '-' : '+') + fmt(Math.abs(gainInterim)) + ' (' + gainPctInterim + '%)';
+  document.getElementById('p-gain-cdd').textContent = (gainCDD >= 0 ? '-' : '+') + fmt(Math.abs(gainCDD)) + ' (' + gainPctCDD + '%)';
+  document.getElementById('p-detail').textContent = `${fmt(remun)} rémunération + ${fmt(fraisHT)} frais HT (TVA ${fmt(tvaAmount)} récupérable)`;
+
+  const tbody = document.getElementById('prums-rows');
+  tbody.innerHTML = '';
+  tbody.innerHTML += `<tr class="section-header"><td colspan="3">Rémunération</td></tr>`;
+  tbody.innerHTML += `<tr><td>Rémunération brute</td><td>${taux.toFixed(2)} € × ${fmtFixed(h)} h</td><td class="right">${fmt(remun)}</td></tr>`;
+  tbody.innerHTML += `<tr class="section-header"><td colspan="3">Frais de gestion Prums</td></tr>`;
+  tbody.innerHTML += `<tr><td>Frais TTC (25 % de la rémunération)</td><td>25,00 %</td><td class="right">${fmt(fraisTTC)}</td></tr>`;
+  tbody.innerHTML += `<tr><td>TVA récupérable (${(tvaRate*100).toFixed(0)} %)</td><td>÷ ${(1+tvaRate).toFixed(2)}</td><td class="right">− ${fmt(tvaAmount)}</td></tr>`;
+  tbody.innerHTML += `<tr class="subtotal"><td>Frais HT nets</td><td></td><td class="right">${fmt(fraisHT)}</td></tr>`;
+  tbody.innerHTML += `<tr class="total"><td>Coût total HT employeur</td><td>${fmt(chHT)}/h</td><td class="right">${fmt(totalHT)}</td></tr>`;
+
+  const labels = ['CDD réel', ...agencies.map(a => a.name), 'Prums HT'];
+  const vals = [parseFloat(cddTotal.toFixed(2)), ...agencies.map(a => parseFloat((taux * h * a.coeff).toFixed(2))), parseFloat(totalHT.toFixed(2))];
+  const colors = ['#5B9BF0', ...agColors, '#8B5CF6'];
+  document.getElementById('prums-legend').innerHTML = labels.map((l, i) => `<span><span class="dot" style="background:${colors[i]}"></span>${l}</span>`).join('');
+  if (chartPrums) chartPrums.destroy();
+  chartPrums = new Chart(document.getElementById('chartPrums').getContext('2d'), {
+    type: 'bar',
+    data: { labels, datasets: [{ data: vals, backgroundColor: colors, borderRadius: 6 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: Math.min(...vals) * 0.85, ticks: { callback: v => v.toLocaleString('fr-FR') + ' €', font: { size: 11 }, color: '#5A5A56' }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.07)' } },
+        x: { ticks: { font: { size: 11 }, maxRotation: 30, color: '#9A9A96' }, grid: { display: false }, border: { color: 'rgba(255,255,255,0.07)' } }
+      }
+    }
+  });
+}
+
+calcCDD();
+</script>
+</body>
+</html>
